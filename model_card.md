@@ -9,6 +9,8 @@ tags: [ecg, time-series, calibration, medical-research]
 A compact 1D convolutional network that scores ten-second ECGs with any set of the 12 standard
 leads. Trained from scratch on PTB-XL.
 
+Code, tests and full method: [github.com/iakhileshnanda/leadlite](https://github.com/iakhileshnanda/leadlite)
+
 **Research only. Not a medical device. Do not use it for diagnosis, triage or treatment.**
 
 ## Files
