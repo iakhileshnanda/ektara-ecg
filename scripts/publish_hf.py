@@ -1,7 +1,7 @@
 """Build the Hugging Face model page and online demo, and upload them if asked.
 
 Usage: python scripts/publish_hf.py             build only, into release/hf/
-       python scripts/publish_hf.py --upload    also publish both (first run `hf auth login`)
+       python scripts/publish_hf.py --upload    also publish the model page (needs `hf auth login`)
 """
 
 import argparse
@@ -66,6 +66,7 @@ def build() -> tuple[Path, Path]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upload", action="store_true")
+    parser.add_argument("--demo", action="store_true", help="also upload the demo (paid account)")
     args = parser.parse_args()
     model, space = build()
     print(f"built {model} and {space}")
@@ -76,6 +77,8 @@ def main() -> None:
     api.create_repo(f"{user}/leadlite", exist_ok=True)
     api.upload_folder(repo_id=f"{user}/leadlite", folder_path=model)
     print(f"https://huggingface.co/{user}/leadlite")
+    if not args.demo:
+        return
     api.create_repo(f"{user}/leadlite-demo", repo_type="space", space_sdk="gradio", exist_ok=True)
     api.upload_folder(repo_id=f"{user}/leadlite-demo", repo_type="space", folder_path=space)
     print(f"https://huggingface.co/spaces/{user}/leadlite-demo")

@@ -4,6 +4,8 @@ One small ECG model, trained from scratch, that keeps working when most leads ar
 
 **Research only. Not a medical device, and not for diagnosis.**
 
+Trained models: [huggingface.co/theakhileshnanda/leadlite](https://huggingface.co/theakhileshnanda/leadlite)
+
 ![Macro AUC against the number of leads](reports/lead_curve.png)
 
 Hospitals record 12 ECG leads; a watch records one. LeadLite is a single model for both. These are
@@ -79,10 +81,11 @@ practical training times.
 
 ```
 uv sync --group demo
+uv run hf download theakhileshnanda/leadlite --include "leadlite-*/*" --local-dir release
 uv run python demo/app.py
 ```
 
-The demo needs the model files in `release/leadlite-5/`. They are not in git. To make them, download
+The second line downloads the trained models (about 3 MB). To train them yourself instead, download
 [PTB-XL 1.0.3](https://physionet.org/content/ptb-xl/1.0.3/) to `data/raw/ptb-xl-1.0.3.zip`, then:
 
 ```
