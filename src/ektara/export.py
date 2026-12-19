@@ -4,7 +4,7 @@ Inputs: "ecg_mv", raw millivolts, shape (batch, 12, 1000). Models trained with a
 take "lead_present", shape (batch, 12). The output is one probability per label, calibrated if the
 run has a calibration.json.
 
-Usage: python -m leadlite.export runs/<run> [--release release/<name>]
+Usage: python -m ektara.export runs/<run> [--release release/<name>]
 """
 
 import argparse
@@ -18,12 +18,12 @@ import torch
 import yaml
 from safetensors.torch import save_file
 
-from leadlite.calibrate import apply_temperature
-from leadlite.data.leads import LEAD_SETS, lead_mask
-from leadlite.data.ptbxl import LEADS, VAL_FOLD, load_norm_stats, load_split
-from leadlite.models import build_model
-from leadlite.release import FullRecord
-from leadlite.train import predict
+from ektara.calibrate import apply_temperature
+from ektara.data.leads import LEAD_SETS, lead_mask
+from ektara.data.ptbxl import LEADS, VAL_FOLD, load_norm_stats, load_split
+from ektara.models import build_model
+from ektara.release import FullRecord
+from ektara.train import predict
 
 ARCHITECTURE = ("model", "width", "widths", "stem_stride", "kernel", "dropout", "mask_input")
 

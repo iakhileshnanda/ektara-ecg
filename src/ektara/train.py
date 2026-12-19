@@ -1,6 +1,6 @@
 """Train one model from a YAML config. Tunes on fold 9 only and never loads fold 10.
 
-Usage: python -m leadlite.train --config configs/baseline_12lead.yaml [--max-epochs 1]
+Usage: python -m ektara.train --config configs/baseline_12lead.yaml [--max-epochs 1]
 """
 
 import argparse
@@ -16,11 +16,11 @@ import torch
 import yaml
 from torch import nn
 
-from leadlite.data.augment import augment
-from leadlite.data.leads import LEAD_SETS, lead_mask, random_masks
-from leadlite.data.ptbxl import TRAIN_FOLDS, VAL_FOLD, load_norm_stats, load_split
-from leadlite.metrics import macro_auc
-from leadlite.models import build_model
+from ektara.data.augment import augment
+from ektara.data.leads import LEAD_SETS, lead_mask, random_masks
+from ektara.data.ptbxl import TRAIN_FOLDS, VAL_FOLD, load_norm_stats, load_split
+from ektara.metrics import macro_auc
+from ektara.models import build_model
 
 
 def git_commit() -> str:

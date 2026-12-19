@@ -1,4 +1,4 @@
-"""Review LeadLite's mistakes on fold 9 with all 12 leads, averaging its three trainings.
+"""Review Ektara's mistakes on fold 9 with all 12 leads, averaging its three trainings.
 
 The 20 reviewed ECGs follow a fixed rule: for each of the five labels, the two highest-scoring
 false alarms and the two lowest-scoring misses, with no patient used twice.
@@ -20,13 +20,13 @@ import torch
 import yaml
 from matplotlib.collections import LineCollection
 
-from leadlite.calibrate import apply_temperature
-from leadlite.data.leads import LEAD_SETS
-from leadlite.data.ptbxl import LEADS, VAL_FOLD, load_metadata, load_statements
-from leadlite.evaluate import load_fold, predict_signals
-from leadlite.explain import integrated_gradients
-from leadlite.metrics import class_aucs
-from leadlite.models import build_model
+from ektara.calibrate import apply_temperature
+from ektara.data.leads import LEAD_SETS
+from ektara.data.ptbxl import LEADS, VAL_FOLD, load_metadata, load_statements
+from ektara.evaluate import load_fold, predict_signals
+from ektara.explain import integrated_gradients
+from ektara.metrics import class_aucs
+from ektara.models import build_model
 
 QUALITY = ["baseline_drift", "static_noise", "burst_noise", "electrodes_problems"]
 

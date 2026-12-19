@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from leadlite.data.external import (
+from ektara.data.external import (
     LABELS,
     SOURCES,
     external_labels,

@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from leadlite.calibrate import (
+from ektara.calibrate import (
     apply_temperature,
     best_thresholds,
     brier,
@@ -28,10 +28,10 @@ from leadlite.calibrate import (
     patient_parts,
     reliability,
 )
-from leadlite.data.leads import LEAD_SETS
-from leadlite.data.ptbxl import VAL_FOLD
-from leadlite.evaluate import load_fold, predict_run
-from leadlite.metrics import macro_ap, macro_auc
+from ektara.data.leads import LEAD_SETS
+from ektara.data.ptbxl import VAL_FOLD
+from ektara.evaluate import load_fold, predict_run
+from ektara.metrics import macro_ap, macro_auc
 
 
 def main() -> None:

@@ -6,7 +6,7 @@ import pytest
 import torch
 from sklearn.metrics import f1_score, roc_auc_score
 
-from leadlite.calibrate import (
+from ektara.calibrate import (
     apply_temperature,
     best_thresholds,
     ece,
@@ -14,18 +14,18 @@ from leadlite.calibrate import (
     fit_temperature,
     patient_parts,
 )
-from leadlite.data.augment import augment
-from leadlite.data.external import LABELS, external_labels, read_header, read_signal, to_100hz
-from leadlite.data.leads import LEAD_SETS, lead_mask, named_masks, random_masks
-from leadlite.data.ptbxl import LEADS, make_labels
-from leadlite.explain import integrated_gradients
-from leadlite.metrics import bootstrap_macro_auc, class_aucs, macro_auc
-from leadlite.models import build_model
-from leadlite.models.leadlite import LeadLite
-from leadlite.models.resnet1d import ResNet1d
-from leadlite.newdata import accuracy, read_ecg, warnings_for
-from leadlite.release import FullRecord, cutoffs_for
-from leadlite.train import predict, random_crops
+from ektara.data.augment import augment
+from ektara.data.external import LABELS, external_labels, read_header, read_signal, to_100hz
+from ektara.data.leads import LEAD_SETS, lead_mask, named_masks, random_masks
+from ektara.data.ptbxl import LEADS, make_labels
+from ektara.explain import integrated_gradients
+from ektara.metrics import bootstrap_macro_auc, class_aucs, macro_auc
+from ektara.models import build_model
+from ektara.models.ektara import Ektara
+from ektara.models.resnet1d import ResNet1d
+from ektara.newdata import accuracy, read_ecg, warnings_for
+from ektara.release import FullRecord, cutoffs_for
+from ektara.train import predict, random_crops
 
 STATEMENTS = pd.DataFrame(
     {
@@ -105,8 +105,8 @@ def test_bootstrap_interval_contains_the_score_and_keeps_patients_whole():
 
 
 @pytest.mark.parametrize("stem_stride", [1, 2])
-def test_leadlite_shapes_and_gradients(stem_stride):
-    model = LeadLite(71, stem_stride=stem_stride)
+def test_ektara_shapes_and_gradients(stem_stride):
+    model = Ektara(71, stem_stride=stem_stride)
     model(torch.randn(4, 12, 250)).sum().backward()
     assert all(p.grad is not None for p in model.parameters())
     assert model.eval()(torch.randn(2, 12, 1000)).shape == (2, 71)
@@ -139,7 +139,7 @@ def test_random_masks_keep_a_lead_and_respect_p(mode):
 
 @pytest.mark.parametrize("mask_input", [False, True])
 def test_hidden_leads_cannot_change_the_output(mask_input):
-    model = LeadLite(5, mask_input=mask_input)
+    model = Ektara(5, mask_input=mask_input)
     x = torch.randn(3, 12, 1000)
     other = x.clone()
     other[:, 1:] = torch.randn(3, 11, 1000) * 50
@@ -150,7 +150,7 @@ def test_hidden_leads_cannot_change_the_output(mask_input):
 
 
 def test_mask_input_changes_the_output_and_defaults_to_all_present():
-    model = LeadLite(5, mask_input=True).eval()
+    model = Ektara(5, mask_input=True).eval()
     x = torch.randn(2, 12, 250)
     torch.testing.assert_close(model(x), model(x, torch.ones(2, 12)))
     assert not torch.allclose(model(x), model(x, torch.zeros(2, 12)))
@@ -257,7 +257,7 @@ def test_integrated_gradients_add_up_to_the_score_change():
 
 def test_release_matches_the_evaluation_path_and_ignores_missing_leads():
     torch.manual_seed(0)
-    model = LeadLite(5, mask_input=True).eval()
+    model = Ektara(5, mask_input=True).eval()
     mean, std = np.linspace(-0.1, 0.1, 12), np.linspace(0.1, 0.4, 12)
     full = FullRecord(model, mean, std, crop=250, stride=125, temperature=1.3).eval()
     x, mask = torch.randn(3, 12, 1000), lead_mask(("I", "V2"))
@@ -280,7 +280,7 @@ def test_cutoffs_come_from_the_largest_named_set_present():
 
 def test_saliency_is_zero_on_missing_leads():
     torch.manual_seed(0)
-    model, mask = LeadLite(5, mask_input=True), lead_mask(("I", "II"))
+    model, mask = Ektara(5, mask_input=True), lead_mask(("I", "II"))
     x = torch.randn(12, 1000) * mask[:, None]
     saliency, change = integrated_gradients(model, x, 0, 250, 125, steps=128, mask=mask)
     assert saliency[2:].abs().max() == 0 and saliency[:2].abs().max() > 0

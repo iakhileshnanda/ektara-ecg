@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import wfdb
 
-from leadlite.data.ptbxl import LEADS, N_LEADS, N_SAMPLES, TRAIN_FOLDS, load_metadata
+from ektara.data.ptbxl import LEADS, N_LEADS, N_SAMPLES, TRAIN_FOLDS, load_metadata
 
 
 def read_record(path: Path) -> np.ndarray:

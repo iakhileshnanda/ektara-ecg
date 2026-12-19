@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from leadlite.data.ptbxl import TEST_FOLD, load_split
+from ektara.data.ptbxl import TEST_FOLD, load_split
 
 
 def main() -> None:

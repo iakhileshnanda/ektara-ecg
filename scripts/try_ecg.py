@@ -17,9 +17,9 @@ import numpy as np
 import onnxruntime as ort
 import pandas as pd
 
-from leadlite.data.ptbxl import LEADS
-from leadlite.newdata import accuracy, read_ecg, warnings_for
-from leadlite.release import cutoffs_for
+from ektara.data.ptbxl import LEADS
+from ektara.newdata import accuracy, read_ecg, warnings_for
+from ektara.release import cutoffs_for
 
 NAMES = {
     "NORM": "Normal",
@@ -40,7 +40,7 @@ def main() -> None:
     parser.add_argument("--leads", nargs="+", metavar="LEAD", help="use only these leads")
     parser.add_argument("--labels", type=Path, help="true labels, to measure accuracy")
     parser.add_argument("--out", type=Path, help="save every score to this CSV")
-    parser.add_argument("--model", type=Path, default=Path("release/leadlite-5"))
+    parser.add_argument("--model", type=Path, default=Path("release/ektara-5"))
     args = parser.parse_args()
 
     cfg = json.loads((args.model / "config.json").read_text())

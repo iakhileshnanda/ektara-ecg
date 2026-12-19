@@ -13,7 +13,7 @@ from huggingface_hub import HfApi
 OUT = Path("release/hf")
 JUNK = shutil.ignore_patterns("__pycache__")
 SPACE_CARD = """---
-title: LeadLite ECG demo
+title: Ektara ECG demo
 emoji: 🫀
 colorFrom: yellow
 colorTo: red
@@ -48,14 +48,14 @@ def build() -> tuple[Path, Path]:
     if OUT.exists():
         shutil.rmtree(OUT)
     model, space = OUT / "model", OUT / "space"
-    for name in ("leadlite-5", "leadlite-71"):
+    for name in ("ektara-5", "ektara-71"):
         shutil.copytree(Path("release") / name, model / name)
     shutil.copyfile("model_card.md", model / "README.md")
     (model / "reports").mkdir()
     shutil.copyfile("reports/reliability.png", model / "reports/reliability.png")
 
-    shutil.copytree("src/leadlite", space / "leadlite", ignore=JUNK)
-    shutil.copytree("release/leadlite-5", space / "model")
+    shutil.copytree("src/ektara", space / "ektara", ignore=JUNK)
+    shutil.copytree("release/ektara-5", space / "model")
     for name in ("app.py", "examples.npz"):
         shutil.copyfile(Path("demo") / name, space / name)
     (space / "README.md").write_text(SPACE_CARD, encoding="utf-8")
@@ -74,14 +74,14 @@ def main() -> None:
         return
     api = HfApi()
     user = api.whoami()["name"]
-    api.create_repo(f"{user}/leadlite", exist_ok=True)
-    api.upload_folder(repo_id=f"{user}/leadlite", folder_path=model)
-    print(f"https://huggingface.co/{user}/leadlite")
+    api.create_repo(f"{user}/ektara-ecg", exist_ok=True)
+    api.upload_folder(repo_id=f"{user}/ektara-ecg", folder_path=model)
+    print(f"https://huggingface.co/{user}/ektara-ecg")
     if not args.demo:
         return
-    api.create_repo(f"{user}/leadlite-demo", repo_type="space", space_sdk="gradio", exist_ok=True)
-    api.upload_folder(repo_id=f"{user}/leadlite-demo", repo_type="space", folder_path=space)
-    print(f"https://huggingface.co/spaces/{user}/leadlite-demo")
+    api.create_repo(f"{user}/ektara-demo", repo_type="space", space_sdk="gradio", exist_ok=True)
+    api.upload_folder(repo_id=f"{user}/ektara-demo", repo_type="space", folder_path=space)
+    print(f"https://huggingface.co/spaces/{user}/ektara-demo")
 
 
 if __name__ == "__main__":

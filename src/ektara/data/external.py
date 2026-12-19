@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 from scipy.signal import resample_poly
 
-from leadlite.data.ptbxl import LEADS, N_SAMPLES
+from ektara.data.ptbxl import LEADS, N_SAMPLES
 
 SOURCES = ("georgia", "chapman_shaoxing")
 

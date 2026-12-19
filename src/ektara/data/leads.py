@@ -6,7 +6,7 @@ Hidden leads are set to zero after normalisation, which is the training mean of 
 
 import torch
 
-from leadlite.data.ptbxl import LEADS, N_LEADS
+from ektara.data.ptbxl import LEADS, N_LEADS
 
 # The PhysioNet/CinC 2021 sets, plus lead I alone as a stand-in for a watch.
 LEAD_SETS: dict[int, tuple[str, ...]] = {

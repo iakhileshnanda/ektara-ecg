@@ -15,8 +15,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from leadlite.data.external import MAIN_LABELS
-from leadlite.data.leads import LEAD_SETS
+from ektara.data.external import MAIN_LABELS
+from ektara.data.leads import LEAD_SETS
 
 SIZES = list(LEAD_SETS)
 PUBLISHED = {"superclass": 0.930, "all": 0.919}  # resnet1d_wang, Strodthoff et al.
@@ -60,7 +60,7 @@ def tables(final: dict) -> dict[str, str]:
     speed = {r["run"]: r for r in newest("latency_*.json")["results"] if r["threads"] == 1}
     out = {}
     out["main"] = table(
-        ["Leads", "One LeadLite (95% range)", "Separate LeadLites", "Separate baselines",
+        ["Leads", "One Ektara (95% range)", "Separate Ektaras", "Separate baselines",
          "Never saw missing leads"],
         [[str(k), with_ci(five["robust", k]),
           *(f"{five[g, k]['auc']:.3f}" for g in ("lite", "base", "plain"))] for k in SIZES],
@@ -80,8 +80,8 @@ def tables(final: dict) -> dict[str, str]:
     out["external"] = table(
         ["Model", *SOURCES.values()],
         [[n, *(f"{outside[s, g, k]['main_auc']:.3f}" for s in SOURCES)]
-         for g, k, n in [("robust", 12, "LeadLite, 12 leads"), ("robust", 2, "LeadLite, 2 leads"),
-                         ("robust", 1, "LeadLite, 1 lead"), ("base", 12, "Baseline, 12 leads")]],
+         for g, k, n in [("robust", 12, "Ektara, 12 leads"), ("robust", 2, "Ektara, 2 leads"),
+                         ("robust", 1, "Ektara, 1 lead"), ("base", 12, "Baseline, 12 leads")]],
     )  # fmt: skip
     out["mapping"] = table(
         ["PTB-XL statement", "Meaning", "SNOMED CT codes"],
@@ -89,7 +89,7 @@ def tables(final: dict) -> dict[str, str]:
         right="---",
     )
     size = []
-    for group, label in (("robust", "LeadLite"), ("base", "Baseline")):
+    for group, label in (("robust", "Ektara"), ("base", "Baseline")):
         run = next(r for r in final["superclass"]["runs"][group] if r in speed)
         info = json.loads((Path("runs") / run / "export.json").read_text())
         size.append([label, f"{info['parameters']:,}", f"{info['onnx_mb']:.1f} MB",
@@ -114,8 +114,8 @@ def lead_curve(final: dict, out: Path) -> None:
     ax.fill_between(x, low, high, color=ACCENT, alpha=0.15, lw=0)
     ax.plot(x, auc["plain"], color=GREY, lw=2, ls="--", marker="o", ms=5)
     ax.plot(x, auc["lite"], color=INK, lw=0, marker="o", ms=12, mfc="none", mew=1.8,
-            label="Separate LeadLite for each lead set")  # fmt: skip
-    ax.plot(x, auc["robust"], color=ACCENT, lw=2, marker="o", ms=6, label="One LeadLite")
+            label="Separate Ektara for each lead set")  # fmt: skip
+    ax.plot(x, auc["robust"], color=ACCENT, lw=2, marker="o", ms=6, label="One Ektara")
     ax.plot(0, PUBLISHED["superclass"], color=INK, marker="_", ms=24, mew=2.5, lw=0,
             label="Published 12-lead score (0.930)")  # fmt: skip
     for i, v in enumerate(auc["robust"]):

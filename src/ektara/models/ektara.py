@@ -1,4 +1,4 @@
-"""LeadLite: a compact 1D ResNet with depthwise filters and squeeze-and-excitation."""
+"""Ektara: a compact 1D ResNet with depthwise filters and squeeze-and-excitation."""
 
 import torch
 from torch import nn
@@ -50,7 +50,7 @@ class LiteBlock(nn.Module):
         return torch.relu(self.body(x) + self.skip(x))
 
 
-class LeadLite(nn.Module):
+class Ektara(nn.Module):
     """Input (batch, leads, samples), output logits (batch, n_classes)."""
 
     def __init__(

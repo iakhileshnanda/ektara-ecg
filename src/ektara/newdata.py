@@ -12,8 +12,8 @@ import pandas as pd
 import wfdb
 from scipy.signal import resample_poly
 
-from leadlite.data.ptbxl import LEADS, N_SAMPLES
-from leadlite.metrics import class_aucs
+from ektara.data.ptbxl import LEADS, N_SAMPLES
+from ektara.metrics import class_aucs
 
 TO_MV = {"mv": 1.0, "uv": 0.001, "µv": 0.001, "μv": 0.001, "v": 1000.0}
 

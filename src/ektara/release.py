@@ -11,9 +11,9 @@ import torch
 from safetensors.torch import load_file
 from torch import nn
 
-from leadlite.data.leads import LEAD_SETS
-from leadlite.data.ptbxl import N_LEADS, N_SAMPLES
-from leadlite.models import build_model
+from ektara.data.leads import LEAD_SETS
+from ektara.data.ptbxl import N_LEADS, N_SAMPLES
+from ektara.models import build_model
 
 EPS = 1e-6
 

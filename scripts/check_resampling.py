@@ -12,10 +12,10 @@ import numpy as np
 import torch
 import yaml
 
-from leadlite.data.external import to_100hz
-from leadlite.data.ptbxl import LEADS, VAL_FOLD, load_metadata, load_norm_stats
-from leadlite.evaluate import load_fold, predict_signals
-from leadlite.metrics import macro_auc
+from ektara.data.external import to_100hz
+from ektara.data.ptbxl import LEADS, VAL_FOLD, load_metadata, load_norm_stats
+from ektara.evaluate import load_fold, predict_signals
+from ektara.metrics import macro_auc
 
 
 def main() -> None:

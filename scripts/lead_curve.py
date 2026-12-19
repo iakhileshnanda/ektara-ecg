@@ -4,8 +4,8 @@ Every group has three seeds. Differences are paired: all models see the same res
 
 Usage: python scripts/lead_curve.py --robust RUNS --plain RUNS --lite RUNS --base RUNS
   --robust  one model trained with hidden leads
-  --plain   LeadLite trained on 12 leads only, then tested with leads missing
-  --lite    LeadLite specialists (all lead sets), --base  baseline specialists (all lead sets)
+  --plain   Ektara trained on 12 leads only, then tested with leads missing
+  --lite    Ektara specialists (all lead sets), --base  baseline specialists (all lead sets)
 """
 
 import argparse
@@ -16,10 +16,10 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from leadlite.data.leads import LEAD_SETS
-from leadlite.data.ptbxl import VAL_FOLD
-from leadlite.evaluate import load_fold, predict_run
-from leadlite.metrics import class_aucs
+from ektara.data.leads import LEAD_SETS
+from ektara.data.ptbxl import VAL_FOLD
+from ektara.evaluate import load_fold, predict_run
+from ektara.metrics import class_aucs
 
 # Never used as a named training set, to test the "any leads" claim.
 OTHER_SETS = {

@@ -15,12 +15,12 @@ import numpy as np
 import torch
 import yaml
 
-from leadlite.calibrate import apply_temperature, brier, ece, f1_scores, reliability
-from leadlite.data.external import LABELS, MAIN_LABELS, SOURCES
-from leadlite.data.leads import LEAD_SETS
-from leadlite.data.ptbxl import VAL_FOLD, load_norm_stats
-from leadlite.evaluate import load_fold, predict_signals
-from leadlite.metrics import class_aucs, macro_ap
+from ektara.calibrate import apply_temperature, brier, ece, f1_scores, reliability
+from ektara.data.external import LABELS, MAIN_LABELS, SOURCES
+from ektara.data.leads import LEAD_SETS
+from ektara.data.ptbxl import VAL_FOLD, load_norm_stats
+from ektara.evaluate import load_fold, predict_signals
+from ektara.metrics import class_aucs, macro_ap
 
 
 def main() -> None:

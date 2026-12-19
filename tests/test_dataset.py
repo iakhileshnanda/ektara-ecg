@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from leadlite.data.ptbxl import (
+from ektara.data.ptbxl import (
     TEST_FOLD,
     TRAIN_FOLDS,
     VAL_FOLD,

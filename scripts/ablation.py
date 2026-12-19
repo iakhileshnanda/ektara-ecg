@@ -16,11 +16,11 @@ import numpy as np
 import torch
 import yaml
 
-from leadlite.data.augment import drift
-from leadlite.data.leads import LEAD_SETS
-from leadlite.data.ptbxl import VAL_FOLD
-from leadlite.evaluate import load_fold, predict_signals
-from leadlite.metrics import class_aucs, weighted_aucs
+from ektara.data.augment import drift
+from ektara.data.leads import LEAD_SETS
+from ektara.data.ptbxl import VAL_FOLD
+from ektara.evaluate import load_fold, predict_signals
+from ektara.metrics import class_aucs, weighted_aucs
 
 WANDER, NOISE = 1.0, 0.2
 

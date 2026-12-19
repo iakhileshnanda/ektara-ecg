@@ -3,20 +3,16 @@ processed: data/processed
 label_set: superclass   # superclass, rhythm or all
 seed: 0
 
-model: leadlite
+model: ektara
 widths: [48, 80, 112]
 stem_stride: 1
 kernel: 9
 dropout: 0.5
 
 leads: 12               # 12, 6, 4, 3, 2 or 1: a specialist for that lead set
-lead_dropout: 0.9
-lead_mode: mix
-mask_input: true
-
-aug_scale: 0.0          # training noise, see data/augment.py; 0 is off
-aug_wander: 0.0
-aug_noise: 0.0
+lead_dropout: 0.0       # share of training records with some leads hidden
+lead_mode: random       # random, or mix (half random, half the named lead sets)
+mask_input: false       # tell the model which leads are present
 
 crop: 250               # 2.5 seconds at 100 Hz
 eval_stride: 125

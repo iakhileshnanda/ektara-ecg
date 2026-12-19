@@ -16,7 +16,7 @@ def integrated_gradients(
     """x: one normalised record (leads, samples). mask: (leads,), 1 where a lead is present; hidden
     leads must already be zero in x. None means all leads are present.
 
-    The score is the one LeadLite reports: the mean probability over all windows. The starting
+    The score is the one Ektara reports: the mean probability over all windows. The starting
     point is a flat line, which is the average signal. Returns the contribution of every sample,
     and the score change they should add up to.
     """

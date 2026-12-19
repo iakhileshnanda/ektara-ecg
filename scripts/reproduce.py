@@ -1,4 +1,4 @@
-"""One command from the PTB-XL zip to an exported, calibrated LeadLite.
+"""One command from the PTB-XL zip to an exported, calibrated Ektara.
 
 Put ptb-xl-1.0.3.zip in data/raw/ first. Finished data steps are skipped.
 Three full trainings take about 15 to 30 minutes on an RTX 4060.
@@ -26,15 +26,15 @@ def main() -> None:
         call("scripts/extract.py")
     if not Path("data/processed/norm_stats.npz").exists():
         call("scripts/prepare.py")
-    pattern = f"2*_leadlite_robust_superclass_s*{args.tag}"
+    pattern = f"2*_ektara_robust_superclass_s*{args.tag}"
     before = set(Path("runs").glob(pattern))
     short = ["--max-epochs", str(args.max_epochs)] if args.max_epochs else []
     for seed in ("0", "1", "2"):
-        call("-m", "leadlite.train", "--config", "configs/leadlite_robust.yaml",
+        call("-m", "ektara.train", "--config", "configs/ektara_robust.yaml",
              "--seed", seed, "--tag", args.tag, *short)  # fmt: skip
     runs = sorted(set(Path("runs").glob(pattern)) - before, key=lambda r: r.name.split("_s")[-1])
     call("scripts/calibration.py", *map(str, runs))
-    call("-m", "leadlite.export", str(runs[0]))
+    call("-m", "ektara.export", str(runs[0]))
     print(f"exported {runs[0] / 'model.onnx'}")
 
 

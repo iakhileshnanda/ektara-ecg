@@ -15,8 +15,8 @@ import numpy as np
 import onnxruntime as ort
 import yaml
 
-from leadlite.data.ptbxl import VAL_FOLD, load_metadata, load_split
-from leadlite.metrics import class_aucs, macro_ap
+from ektara.data.ptbxl import VAL_FOLD, load_metadata, load_split
+from ektara.metrics import class_aucs, macro_ap
 
 
 def scores(run: Path, x: np.ndarray) -> np.ndarray:

@@ -1,4 +1,4 @@
-"""LeadLite demo: switch ECG leads off and watch the scores change. Research only.
+"""Ektara demo: switch ECG leads off and watch the scores change. Research only.
 
 It runs on the CPU with six bundled PTB-XL recordings. There is no upload, on purpose.
 
@@ -15,13 +15,13 @@ from matplotlib.collections import LineCollection
 from matplotlib.colors import to_rgba
 from matplotlib.figure import Figure
 
-from leadlite.data.leads import LEAD_SETS
-from leadlite.data.ptbxl import LEADS
-from leadlite.explain import integrated_gradients
-from leadlite.release import cutoffs_for, load_release
+from ektara.data.leads import LEAD_SETS
+from ektara.data.ptbxl import LEADS
+from ektara.explain import integrated_gradients
+from ektara.release import cutoffs_for, load_release
 
 HERE = Path(__file__).parent
-RELEASE = next(p for p in (HERE / "model", HERE.parent / "release/leadlite-5") if p.exists())
+RELEASE = next(p for p in (HERE / "model", HERE.parent / "release/ektara-5") if p.exists())
 FULL, CFG = load_release(RELEASE)
 SESSION = ort.InferenceSession(str(RELEASE / "model.onnx"), providers=["CPUExecutionProvider"])
 EXAMPLES = np.load(HERE / "examples.npz")
@@ -151,9 +151,9 @@ table.ll td.bar b{position:absolute;top:5px;bottom:5px;width:2px;background:var(
 }
 """
 
-with gr.Blocks(title="LeadLite demo", analytics_enabled=False) as demo:
+with gr.Blocks(title="Ektara demo", analytics_enabled=False) as demo:
     gr.Markdown(
-        "# LeadLite: one heart model for any number of leads\n"
+        "# Ektara: one heart model for any number of leads\n"
         "**Research only. Not a medical device, and not for diagnosis.** "
         "Pick a recording, switch leads off, and see what the model still finds."
     )

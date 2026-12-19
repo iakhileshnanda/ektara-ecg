@@ -14,11 +14,11 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from leadlite.calibrate import apply_temperature, brier, ece, f1_scores, reliability
-from leadlite.data.leads import LEAD_SETS
-from leadlite.data.ptbxl import TEST_FOLD, VAL_FOLD
-from leadlite.evaluate import load_fold, predict_run
-from leadlite.metrics import class_aucs, macro_ap, weighted_aucs
+from ektara.calibrate import apply_temperature, brier, ece, f1_scores, reliability
+from ektara.data.leads import LEAD_SETS
+from ektara.data.ptbxl import TEST_FOLD, VAL_FOLD
+from ektara.evaluate import load_fold, predict_run
+from ektara.metrics import class_aucs, macro_ap, weighted_aucs
 
 N_BOOT = 1000
 

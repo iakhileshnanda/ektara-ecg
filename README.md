@@ -1,18 +1,21 @@
-# LeadLite
+# Ektara
 
 One small ECG model, trained from scratch, that keeps working when most leads are missing.
 
+An *ektara* is an Indian instrument that makes music with a single string. This model can read a
+heartbeat from a single lead.
+
 **Research only. Not a medical device, and not for diagnosis.**
 
-Trained models: [huggingface.co/theakhileshnanda/leadlite](https://huggingface.co/theakhileshnanda/leadlite)
+Trained models: [huggingface.co/theakhileshnanda/ektara-ecg](https://huggingface.co/theakhileshnanda/ektara-ecg)
 
 ![Macro AUC against the number of leads](reports/lead_curve.png)
 
-Hospitals record 12 ECG leads; a watch records one. LeadLite is a single model for both. These are
+Hospitals record 12 ECG leads; a watch records one. Ektara is a single model for both. These are
 its final scores on PTB-XL's test fold, which was opened only after every choice was frozen:
 
 <!-- begin:main -->
-| Leads | One LeadLite (95% range) | Separate LeadLites | Separate baselines | Never saw missing leads |
+| Leads | One Ektara (95% range) | Separate Ektaras | Separate baselines | Never saw missing leads |
 | --- | ---: | ---: | ---: | ---: |
 | 12 | 0.935 (0.927 to 0.941) | 0.935 | 0.935 | 0.935 |
 | 6 | 0.901 (0.893 to 0.909) | 0.903 | 0.900 | 0.741 |
@@ -40,7 +43,7 @@ one lead set.
 <!-- begin:size -->
 | Model | Parameters | ONNX file | CPU time per ECG |
 | --- | ---: | ---: | ---: |
-| LeadLite | 200,525 | 0.8 MB | 3.6 ms |
+| Ektara | 200,525 | 0.8 MB | 3.6 ms |
 | Baseline | 440,837 | 1.8 MB | 7.9 ms |
 <!-- end:size -->
 
@@ -54,9 +57,9 @@ with no retraining. Macro AUC over seven shared labels:
 <!-- begin:external -->
 | Model | PTB-XL fold 9 | Georgia | Chapman |
 | --- | ---: | ---: | ---: |
-| LeadLite, 12 leads | 0.978 | 0.950 | 0.965 |
-| LeadLite, 2 leads | 0.977 | 0.947 | 0.964 |
-| LeadLite, 1 lead | 0.972 | 0.940 | 0.952 |
+| Ektara, 12 leads | 0.978 | 0.950 | 0.965 |
+| Ektara, 2 leads | 0.977 | 0.947 | 0.964 |
+| Ektara, 1 lead | 0.972 | 0.940 | 0.952 |
 | Baseline, 12 leads | 0.973 | 0.942 | 0.947 |
 <!-- end:external -->
 
@@ -81,7 +84,7 @@ practical training times.
 
 ```
 uv sync --group demo
-uv run hf download theakhileshnanda/leadlite --include "leadlite-*/*" --local-dir release
+uv run hf download theakhileshnanda/ektara-ecg --include "ektara-*/*" --local-dir release
 uv run python demo/app.py
 ```
 
@@ -90,7 +93,7 @@ The second line downloads the trained models (about 3 MB). To train them yoursel
 
 ```
 uv run python scripts/reproduce.py
-uv run python -m leadlite.export runs/<run> --release release/leadlite-5
+uv run python -m ektara.export runs/<run> --release release/ektara-5
 ```
 
 `reproduce.py` checks the download, prepares the data, trains three models, calibrates and exports.
@@ -112,7 +115,7 @@ Use the model from Python:
 import numpy as np
 import onnxruntime as ort
 
-session = ort.InferenceSession("release/leadlite-5/model.onnx")
+session = ort.InferenceSession("release/ektara-5/model.onnx")
 ecg = np.zeros((1, 12, 1000), dtype=np.float32)  # millivolts, 10 seconds at 100 Hz
 present = np.zeros((1, 12), dtype=np.float32)
 present[0, 0] = 1  # only lead I was recorded

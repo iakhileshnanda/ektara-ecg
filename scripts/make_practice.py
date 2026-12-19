@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from leadlite.data.ptbxl import LEADS, TEST_FOLD, load_metadata, load_split
+from ektara.data.ptbxl import LEADS, TEST_FOLD, load_metadata, load_split
 
 
 def save(path: Path, x: np.ndarray) -> None:

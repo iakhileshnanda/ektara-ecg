@@ -4,12 +4,12 @@ library_name: onnx
 tags: [ecg, time-series, calibration, medical-research]
 ---
 
-# LeadLite model card
+# Ektara model card
 
 A compact 1D convolutional network that scores ten-second ECGs with any set of the 12 standard
 leads. Trained from scratch on PTB-XL.
 
-Code, tests and full method: [github.com/iakhileshnanda/leadlite](https://github.com/iakhileshnanda/leadlite)
+Code, tests and full method: [github.com/iakhileshnanda/ektara-ecg](https://github.com/iakhileshnanda/ektara-ecg)
 
 **Research only. Not a medical device. Do not use it for diagnosis, triage or treatment.**
 
@@ -25,7 +25,7 @@ Inputs: `ecg_mv`, shape (batch, 12, 1000), ten seconds at 100 Hz in millivolts; 
 shape (batch, 12), 1 for a recorded lead and 0 for a missing one. Values in missing leads are
 ignored. At least one lead must be present.
 
-There are two versions: `leadlite-5` (five diagnostic groups) and `leadlite-71` (all 71 PTB-XL
+There are two versions: `ektara-5` (five diagnostic groups) and `ektara-71` (all 71 PTB-XL
 statements). The files are the seed 0 training, fixed in advance. Scores below average three
 trainings.
 
@@ -42,7 +42,7 @@ train, fold 9 sets every choice, and fold 10 gives the final scores. No patient 
 
 ## Results on the test fold
 
-Fold 10 was opened for LeadLite once, after the design, calibration and cut-offs were frozen. It holds
+Fold 10 was opened for Ektara once, after the design, calibration and cut-offs were frozen. It holds
 2,158 ECGs with a label in the five groups and 2,198 for the 71 statements. The earlier 12-lead
 baseline was scored on it once before, to check the training setup against published results.
 
@@ -99,15 +99,15 @@ The closer the line is to the diagonal, the more honest the score.
 
 ## Other hospitals
 
-`leadlite-71` was scored once on 10,292 Georgia and 10,247 Chapman-Shaoxing ECGs, with nothing
+`ektara-71` was scored once on 10,292 Georgia and 10,247 Chapman-Shaoxing ECGs, with nothing
 retrained or retuned. Macro AUC over the seven labels in the mapping below:
 
 <!-- begin:external -->
 | Model | PTB-XL fold 9 | Georgia | Chapman |
 | --- | ---: | ---: | ---: |
-| LeadLite, 12 leads | 0.978 | 0.950 | 0.965 |
-| LeadLite, 2 leads | 0.977 | 0.947 | 0.964 |
-| LeadLite, 1 lead | 0.972 | 0.940 | 0.952 |
+| Ektara, 12 leads | 0.978 | 0.950 | 0.965 |
+| Ektara, 2 leads | 0.977 | 0.947 | 0.964 |
+| Ektara, 1 lead | 0.972 | 0.940 | 0.952 |
 | Baseline, 12 leads | 0.973 | 0.942 | 0.947 |
 <!-- end:external -->
 

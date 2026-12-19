@@ -1,6 +1,6 @@
 """Score trained runs on fold 9 (default) or, with --final-test, on fold 10.
 
-Usage: python -m leadlite.evaluate runs/<run> [runs/<run> ...] [--final-test]
+Usage: python -m ektara.evaluate runs/<run> [runs/<run> ...] [--final-test]
 """
 
 import argparse
@@ -13,8 +13,8 @@ import numpy as np
 import torch
 import yaml
 
-from leadlite.data.leads import LEAD_SETS, lead_mask
-from leadlite.data.ptbxl import (
+from ektara.data.leads import LEAD_SETS, lead_mask
+from ektara.data.ptbxl import (
     N_LEADS,
     TEST_FOLD,
     VAL_FOLD,
@@ -22,9 +22,9 @@ from leadlite.data.ptbxl import (
     load_norm_stats,
     load_split,
 )
-from leadlite.metrics import bootstrap_macro_auc, macro_ap, macro_auc
-from leadlite.models import build_model
-from leadlite.train import predict
+from ektara.metrics import bootstrap_macro_auc, macro_ap, macro_auc
+from ektara.models import build_model
+from ektara.train import predict
 
 
 @lru_cache(maxsize=4)
