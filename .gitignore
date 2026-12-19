@@ -1,0 +1,12 @@
+data/
+!src/leadlite/data/
+runs/
+checkpoints/
+release/
+*.onnx
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+graphify-out/

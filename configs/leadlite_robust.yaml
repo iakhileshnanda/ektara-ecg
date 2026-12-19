@@ -1,0 +1,29 @@
+raw: data/raw/ptbxl
+processed: data/processed
+label_set: superclass   # superclass, rhythm or all
+seed: 0
+
+model: leadlite
+widths: [48, 80, 112]
+stem_stride: 1
+kernel: 9
+dropout: 0.5
+
+leads: 12               # 12, 6, 4, 3, 2 or 1: a specialist for that lead set
+lead_dropout: 0.9
+lead_mode: mix
+mask_input: true
+
+aug_scale: 0.0          # training noise, see data/augment.py; 0 is off
+aug_wander: 0.0
+aug_noise: 0.0
+
+crop: 250               # 2.5 seconds at 100 Hz
+eval_stride: 125
+eval_pool: mean         # mean or max
+
+epochs: 50
+patience: 50            # run the full schedule, keep the best fold 9 epoch
+batch_size: 128
+lr: 0.01
+weight_decay: 0.1

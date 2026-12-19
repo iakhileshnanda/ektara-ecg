@@ -1,0 +1,19 @@
+raw: data/raw/ptbxl
+processed: data/processed
+label_set: superclass   # superclass, rhythm or all
+seed: 0
+
+width: 128
+dropout: 0.5
+
+leads: 12               # 12, 6, 4, 3, 2 or 1: a specialist for that lead set
+
+crop: 250               # 2.5 seconds at 100 Hz
+eval_stride: 125
+eval_pool: mean         # mean or max
+
+epochs: 50
+patience: 50            # run the full schedule, keep the best fold 9 epoch
+batch_size: 128
+lr: 0.01
+weight_decay: 0.1

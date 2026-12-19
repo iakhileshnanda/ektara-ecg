@@ -1,0 +1,20 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      # The CPU build of PyTorch is enough here. --no-sources skips the CUDA index.
+      - run: uv venv
+      - run: uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: uv pip install --no-sources -e . pytest ruff==0.17.8
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check .
+      # Tests that need PTB-XL skip themselves when the data is absent.
+      - run: uv run --no-sync pytest -q
